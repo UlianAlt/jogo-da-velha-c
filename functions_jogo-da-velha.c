@@ -2,7 +2,24 @@
 #include <stdlib.h>
 #include <time.h>
 
-int verify_ox(char caractere){
+int intInput(const char *mensagem){
+    int valor;
+
+    while(1){
+        printf("%s", mensagem);
+
+        if(scanf("%d", &valor) == 1){
+            while(getchar() != '\n');
+            return valor;
+        }
+
+        printf("Entrada invalida!\n");
+
+        while(getchar() != '\n');
+    }
+}
+
+int verifyOX(char caractere){
 	if(caractere == 'O' || caractere == 'X'){
 		return 1;
 	}else{
@@ -10,7 +27,7 @@ int verify_ox(char caractere){
 	}
 }
 
-char verificarGanhador(char t[3][3]) {
+char verifyWinner(char t[3][3]) {
 
     for (int i = 0; i < 3; i++) {
         if (t[i][0] != ' ' && t[i][0] == t[i][1] && t[i][1] == t[i][2]) {
@@ -38,7 +55,7 @@ char verificarGanhador(char t[3][3]) {
     return ' ';
 }
 
-void bossMove(char t[3][3], char boss_char){
+void computerMove(char t[3][3], char boss_char){
     int linha, coluna;
 
     while (1) {
